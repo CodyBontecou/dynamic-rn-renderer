@@ -1,0 +1,22 @@
+platform :ios, '15.0'
+use_frameworks! :linkage => :static
+
+# Path to your React Native runtime
+rn_path = '../rn-runtime'
+
+require_relative "#{rn_path}/node_modules/react-native/scripts/react_native_pods"
+
+target 'DynamicRNRenderer' do
+  config = use_native_modules!(packages_to_skip: [])
+
+  use_react_native!(
+    :path => "#{rn_path}/node_modules/react-native",
+    :hermes_enabled => true,
+    :fabric_enabled => false,
+    :app_path => "#{rn_path}"
+  )
+
+  post_install do |installer|
+    react_native_post_install(installer, "#{rn_path}/node_modules/react-native")
+  end
+end
